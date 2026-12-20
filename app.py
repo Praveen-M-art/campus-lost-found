@@ -149,15 +149,34 @@ def load_items(show_error=True):
 # ----------------------------------------------------------------------
 # Sidebar navigation
 # ----------------------------------------------------------------------
+
 st.sidebar.title("🔍 Lost & Found")
 st.sidebar.caption("Intelligent Item Matching System")
+
+page_options = [
+    "📊 Dashboard",
+    "📤 Report Lost Item",
+    "📥 Report Found Item",
+    "📋 All Reports",
+    "🔗 Possible Matches",
+]
+
+if "page" not in st.session_state:
+    st.session_state["page"] = "📊 Dashboard"
+
+if "next_page" in st.session_state:
+    st.session_state["page"] = st.session_state.pop("next_page")
+
 page = st.sidebar.radio(
     "Navigation",
-    ["📊 Dashboard", "📤 Report Lost Item", "📥 Report Found Item",
-     "📋 All Reports", "🔗 Possible Matches"],
+    page_options,
+    key="page",
 )
+
 st.sidebar.markdown("---")
-st.sidebar.caption("College mini-project — Python · Streamlit · file storage")
+st.sidebar.caption(
+    "College mini-project — Python · Streamlit · file storage"
+)
 
 
 # ----------------------------------------------------------------------
@@ -189,14 +208,16 @@ def render_item_card(item, show_delete=False):
 # ======================================================================
 if page == "📊 Dashboard":
     st.title("📊 Dashboard")
-    st.markdown("Welcome to the campus **Lost & Found** system. "
-                "Every report is saved permanently in `items.txt`.")
+    st.markdown(
+        "Welcome to the campus **Lost & Found** system."
+    )
 
     try:
         counts = storage.counts()
     except StorageError as exc:
         st.error(f"Storage problem: {exc}")
         counts = {"lost": 0, "found": 0, "total": 0}
+
     items = load_items()
     matches = matcher.find_matches(items)
 
@@ -208,24 +229,30 @@ if page == "📊 Dashboard":
 
     st.markdown("---")
     st.subheader("What would you like to do?")
+
     nav1, nav2, nav3, nav4 = st.columns(4)
+
     if nav1.button("📤 Report a Lost Item", use_container_width=True, type="primary"):
-        page = "📤 Report Lost Item"
+        st.session_state["next_page"] = "📤 Report Lost Item"
         st.rerun()
+
     if nav2.button("📥 Report a Found Item", use_container_width=True, type="primary"):
-        page = "📥 Report Found Item"
+        st.session_state["next_page"] = "📥 Report Found Item"
         st.rerun()
+
     if nav3.button("📋 View All Reports", use_container_width=True):
-        page = "📋 All Reports"
+        st.session_state["next_page"] = "📋 All Reports"
         st.rerun()
+
     if nav4.button("🔗 View Possible Matches", use_container_width=True):
-        page = "🔗 Possible Matches"
+        st.session_state["next_page"] = "🔗 Possible Matches"
         st.rerun()
 
     if counts["total"] == 0:
-        st.info("No reports yet. Start by reporting a lost or found item using the "
-                "buttons above or the navigation menu.")
-
+        st.info(
+            "No reports yet. Start by reporting a lost or found item "
+            "using the buttons above or the navigation menu."
+        )
 # ======================================================================
 # PAGE 2 — REPORT A LOST ITEM
 # ======================================================================

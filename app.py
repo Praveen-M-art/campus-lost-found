@@ -789,3 +789,16 @@ if page == "📋 All Reports":
 
                 if ccol1.button(
                     "✅ Yes, delete it",
+                    key=f"confirm_delete_{item.item_id}",
+                ):
+                    storage.delete(item.item_id)
+                    st.session_state[confirm_key] = False
+                    st.success("Report deleted successfully!")
+                    st.rerun()
+
+                if ccol2.button(
+                    "❌ Cancel",
+                    key=f"cancel_delete_{item.item_id}",
+                ):
+                    st.session_state[confirm_key] = False
+                    st.rerun()

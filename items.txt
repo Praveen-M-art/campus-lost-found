@@ -1,0 +1,2 @@
+{"item_id": "L-20261219-001", "record_type": "lost", "name": "black water bottle", "category": "Water Bottles", "description": "black", "location": "class", "date": "2026-12-19", "owner_name": "praveen"}
+{"item_id": "F-20261219-001", "record_type": "found", "name": "black water bottle", "category": "Water Bottles", "description": "black", "location": "class", "date": "2026-12-19", "finder_name": "sonu", "current_place": "canteen"}

@@ -74,18 +74,40 @@ class StorageManager:
             ) from exc
         return item
 
-    def add_lost(self, name, category, description, location, date_str, owner_name=""):
-        item_id = self._next_id("lost")
-        item = LostItem(item_id, name, category, description, location, date_str, owner_name)
-        return self.save(item)
+   def add_lost(
+    self, name, category, description, location,
+    date_str, owner_name="", image_url=""
+):
+    item = LostItem(
+        item_id=self._next_id("L"),
+        name=name,
+        category=category,
+        description=description,
+        location=location,
+        date_str=date_str,
+        owner_name=owner_name,
+        image_url=image_url,
+    )
+    self.save(item)
+    return item
 
-    def add_found(self, name, category, description, location, date_str,
-                  finder_name="", current_place=""):
-        item_id = self._next_id("found")
-        item = FoundItem(item_id, name, category, description, location, date_str,
-                         finder_name, current_place)
-        return self.save(item)
-
+    def add_found(
+    self, name, category, description, location,
+    date_str, finder_name="", current_place="", image_url=""
+):
+    item = FoundItem(
+        item_id=self._next_id("F"),
+        name=name,
+        category=category,
+        description=description,
+        location=location,
+        date_str=date_str,
+        finder_name=finder_name,
+        current_place=current_place,
+        image_url=image_url,
+    )
+    self.save(item)
+    return item
     # ------------------------------------------------------------------
     # READ
     # ------------------------------------------------------------------
